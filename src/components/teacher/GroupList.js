@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { COURSES, findCourse } from '../../data/courses';
-import { formatDate } from '../../lib/dates';
 import LessonForm from './LessonForm';
+import ClassHistory from './ClassHistory';
 
 const GroupForm = ({ group, busy, run, onClose }) => {
   const [form, setForm] = useState({
@@ -56,11 +56,8 @@ const Group = ({ group, data, busy, run }) => {
   const course = findCourse(group.curso_slug);
   const enrollments = data.matriculas.filter((m) => m.turma_id === group.id && m.ativa);
   const students = data.alunos.filter((a) => enrollments.some((m) => m.aluno_id === a.id));
-  const recordings = data.gravacoes.filter((g) => g.turma_id === group.id);
+  const classes = data.aulasDadas.filter((d) => d.turma_id === group.id);
   const open = (next) => { setNotice(''); setMode(next); };
-  const remove = (r) => {
-    if (window.confirm('Tirar esta gravação da Área do Aluno? O vídeo continua no YouTube ou no Drive.')) run(supabase.from('gravacoes').delete().eq('id', r.id));
-  };
 
   return (
     <article className="tp-group" style={{ borderColor: course.color }}>
@@ -70,7 +67,7 @@ const Group = ({ group, data, busy, run }) => {
       <div role="status" className="login-notice">{notice}</div>
       {mode === 'edit' && <GroupForm group={group} busy={busy} run={run} onClose={() => setMode(null)} />}
       {mode === 'lesson' && (
-        <LessonForm group={group} course={course} students={students} lessonsDone={data.aulas} recordings={recordings} busy={busy} run={run} onClose={() => setMode(null)} onSaved={() => { setMode(null); setNotice('Aula registrada. Os alunos já podem ver.'); }} />
+        <LessonForm group={group} course={course} students={students} lessonsDone={data.aulas} classes={classes} busy={busy} run={run} onClose={() => setMode(null)} onSaved={() => { setMode(null); setNotice('Aula registrada.'); }} />
       )}
       {!mode && (
         <div className="tp-actions">
@@ -80,20 +77,7 @@ const Group = ({ group, data, busy, run }) => {
           <button type="button" className="link-button" disabled={busy} onClick={() => run(supabase.from('turmas').update({ ativa: !group.ativa }).eq('id', group.id))}>{group.ativa ? 'Encerrar turma' : 'Reabrir turma'}</button>
         </div>
       )}
-      {recordings.length > 0 && (
-        <details className="tp-lessons">
-          <summary>Gravações ({recordings.length})</summary>
-          <ul className="tp-recordings">
-            {recordings.map((r) => (
-              <li key={r.id}>
-                <span>Módulo {r.modulo}, aula {r.aula}, em {formatDate(r.gravada_em)}</span>
-                <a className="sp-link" href={r.link} target="_blank" rel="noopener noreferrer">Abrir</a>
-                <button type="button" className="link-button" disabled={busy} onClick={() => remove(r)}>Remover</button>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      {classes.length > 0 && <ClassHistory classes={classes} course={course} students={students} data={data} busy={busy} run={run} />}
     </article>
   );
 };

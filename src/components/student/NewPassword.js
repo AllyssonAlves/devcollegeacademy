@@ -11,7 +11,7 @@ const NewPassword = ({ onDone }) => {
     e.preventDefault();
     if (password !== repeat) { setError('As duas senhas precisam ser iguais.'); return; }
     setBusy(true); setError('');
-    const { error: err } = await supabase.auth.updateUser({ password });
+    const { error: err } = await supabase.auth.updateUser({ password, data: { senha_provisoria: false } });
     setBusy(false);
     if (!err) onDone();
     else if (err.code === 'same_password') setError('Escolha uma senha diferente da anterior.');

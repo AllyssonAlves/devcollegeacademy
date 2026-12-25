@@ -17,12 +17,12 @@ const Privacy = () => {
         <h2>Dados que usamos</h2>
         <ul>
           <li><strong>Contato pelo site:</strong> nome, curso de interesse, idade do aluno e mensagem. O formulário não guarda esses dados: ele abre o WhatsApp com a mensagem pronta, e o envio é feito por você.</li>
-          <li><strong>Área do Aluno:</strong> e-mail de acesso, nome do aluno, cursos em que está matriculado, turma, aulas concluídas e projetos que ele cadastrar. A senha é guardada de forma protegida, e a escola não consegue vê-la.</li>
+          <li><strong>Área do Aluno:</strong> e-mail de acesso, nome do aluno, nome e WhatsApp do responsável, cursos em que está matriculado, turma, presença, aulas concluídas e projetos que ele cadastrar. A senha é guardada de forma protegida, e a escola não consegue vê-la.</li>
           <li><strong>Gravações das aulas:</strong> as aulas online podem ser gravadas, com a autorização do responsável, e mostrar nome, voz e imagem de quem participa. Elas servem para os alunos da turma reverem o conteúdo.</li>
         </ul>
 
         <h2>Para que usamos</h2>
-        <p>Para responder ao seu contato, dar acesso às aulas e acompanhar o aprendizado. Não vendemos dados nem os usamos para mostrar anúncios.</p>
+        <p>Para responder ao seu contato, dar acesso às aulas, acompanhar o aprendizado e informar o responsável sobre o progresso. Não vendemos dados nem os usamos para mostrar anúncios.</p>
 
         <h2>Crianças e adolescentes</h2>
         <p>A conta do aluno é criada pela escola, com a autorização do responsável. Recomendamos usar o e-mail do responsável. O responsável pode pedir para ver, corrigir ou apagar os dados a qualquer momento.</p>

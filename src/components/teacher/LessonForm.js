@@ -5,9 +5,9 @@ import { today } from '../../lib/dates';
 import { parseVideo } from '../../lib/video';
 
 // Sugere a primeira aula que ainda não foi dada para a turma
-const suggest = (modules, students, lessonsDone, recordings, slug) => {
+const suggest = (modules, students, lessonsDone, classes, slug) => {
   const given = new Set([
-    ...recordings.map((r) => `${r.modulo}-${r.aula}`),
+    ...classes.map((r) => `${r.modulo}-${r.aula}`),
     ...lessonsDone.filter((x) => x.curso_slug === slug && students.some((s) => s.id === x.aluno_id)).map((x) => `${x.modulo}-${x.aula}`)
   ]);
   for (let m = 1; m <= modules.length; m += 1) {
@@ -16,9 +16,9 @@ const suggest = (modules, students, lessonsDone, recordings, slug) => {
   return '1-1';
 };
 
-const LessonForm = ({ group, course, students, lessonsDone, recordings, busy, run, onClose, onSaved }) => {
+const LessonForm = ({ group, course, students, lessonsDone, classes, busy, run, onClose, onSaved }) => {
   const modules = LESSONS[course.slug];
-  const [lesson, setLesson] = useState(() => suggest(modules, students, lessonsDone, recordings, course.slug));
+  const [lesson, setLesson] = useState(() => suggest(modules, students, lessonsDone, classes, course.slug));
   const [date, setDate] = useState(today);
   const [link, setLink] = useState('');
   const [present, setPresent] = useState(() => students.map((s) => s.id));
@@ -28,12 +28,11 @@ const LessonForm = ({ group, course, students, lessonsDone, recordings, busy, ru
     e.preventDefault();
     const video = link.trim() ? parseVideo(link) : null;
     if (link.trim() && !video) { setError('Este link não parece ser de um vídeo do YouTube ou do Google Drive.'); return; }
-    if (!video && !present.length) { setError('Cole o link da gravação ou marque quem participou.'); return; }
     setError('');
     const [modulo, aula] = lesson.split('-').map(Number);
     const ok = await run(supabase.rpc('registrar_aula', {
       p_turma: group.id, p_modulo: modulo, p_aula: aula, p_data: date, p_link: video ? video.link : null, p_alunos: present
-    }));
+    }), 'Esta aula já foi registrada nesta data. Abra em "Aulas dadas" para corrigir.');
     if (ok) onSaved();
   };
 
@@ -51,7 +50,7 @@ const LessonForm = ({ group, course, students, lessonsDone, recordings, busy, ru
       <label>Data
         <input type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} required />
       </label>
-      <label>Link da gravação (opcional)
+      <label>Link da gravação (pode adicionar depois)
         <input type="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://youtu.be/..." aria-describedby="dica-video" />
       </label>
       <p id="dica-video" className="tp-hint">No YouTube, deixe o vídeo como "Não listado". No Drive, compartilhe o arquivo com o e-mail de cada família.</p>
@@ -64,7 +63,7 @@ const LessonForm = ({ group, course, students, lessonsDone, recordings, busy, ru
               {s.nome}
             </label>
           ))}
-          <p className="tp-hint">A aula fica concluída para quem participou. Quem faltou também vê a gravação.</p>
+          <p className="tp-hint">A aula fica concluída para quem participou. Quem faltou fica com falta, mas também vê a gravação.</p>
         </fieldset>
       ) : <p>Esta turma ainda não tem alunos.</p>}
       <div role="alert" className="login-error tp-error">{error}</div>

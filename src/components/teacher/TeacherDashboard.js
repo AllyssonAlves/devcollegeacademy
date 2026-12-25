@@ -29,15 +29,17 @@ const TeacherDashboard = ({ userId }) => {
       const professor = await supabase.from('professores').select('id').eq('id', userId);
       if (professor.error) throw professor.error;
       if (!professor.data.length) { setState('denied'); return; }
-      const [alunos, matriculas, aulas, projetos, turmas, gravacoes] = await Promise.all([
-        fetchAll(() => supabase.from('perfis').select('id, nome, email').order('nome').order('id')),
+      const [alunos, matriculas, aulas, projetos, turmas, gravacoes, aulasDadas, presencas] = await Promise.all([
+        fetchAll(() => supabase.from('perfis').select('id, nome, email, responsavel, telefone').order('nome').order('id')),
         fetchAll(() => supabase.from('matriculas').select('aluno_id, curso_slug, ativa, iniciada_em, turma_id').order('aluno_id').order('curso_slug')),
         fetchAll(() => supabase.from('aulas_concluidas').select('aluno_id, curso_slug, modulo, aula, concluida_em').order('aluno_id').order('curso_slug').order('modulo').order('aula')),
         fetchAll(() => supabase.from('projetos').select('id, aluno_id, titulo, descricao, link').order('criado_em', { ascending: false }).order('id')),
         fetchAll(() => supabase.from('turmas').select('id, curso_slug, nome, horario, link_aula, link_classroom, ativa').order('nome').order('id')),
-        fetchAll(() => supabase.from('gravacoes').select('id, turma_id, modulo, aula, link, gravada_em').order('gravada_em', { ascending: false }).order('id'))
+        fetchAll(() => supabase.from('gravacoes').select('id, aula_dada_id, link').order('gravada_em').order('id')),
+        fetchAll(() => supabase.from('aulas_dadas').select('id, turma_id, modulo, aula, dada_em').order('dada_em', { ascending: false }).order('modulo', { ascending: false }).order('aula', { ascending: false }).order('id')),
+        fetchAll(() => supabase.from('presencas').select('aula_dada_id, aluno_id, presente').order('aula_dada_id').order('aluno_id'))
       ]);
-      setData({ alunos, matriculas, aulas, projetos, turmas, gravacoes });
+      setData({ alunos, matriculas, aulas, projetos, turmas, gravacoes, aulasDadas, presencas });
       setState('ready');
     } catch (e) {
       setState((s) => (s === 'ready' ? s : 'failed'));
@@ -48,10 +50,10 @@ const TeacherDashboard = ({ userId }) => {
   useEffect(() => { load(); }, [load]);
 
   // Executa uma alteração e recarrega. Devolve true se deu certo.
-  const run = async (query) => {
+  const run = async (query, duplicated) => {
     setBusy(true); setError('');
     const { error: err } = await query;
-    if (err) setError('Não foi possível salvar. Verifique a internet e tente de novo.');
+    if (err) setError(err.code === '23505' && duplicated ? duplicated : 'Não foi possível salvar. Verifique a internet e tente de novo.');
     else await load();
     setBusy(false);
     return !err;
@@ -87,7 +89,7 @@ const TeacherDashboard = ({ userId }) => {
       </div>
       <div role="alert" className="login-error tp-error">{error}</div>
       {tab === 'alunos'
-        ? <StudentList data={data} busy={busy} run={run} />
+        ? <StudentList data={data} busy={busy} run={run} reload={load} />
         : <GroupList data={data} busy={busy} run={run} />}
     </>
   );

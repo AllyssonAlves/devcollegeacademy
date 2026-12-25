@@ -22,3 +22,10 @@ export const assetUrl = (path = '') => {
 
 export const waLink = (message) =>
   `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
+
+// Endereço público do site, usado nas mensagens enviadas às famílias
+export const SITE_URL = 'https://allyssonalves.github.io/devcollegeacademy';
+
+// Mensagem para outra pessoa. Sem telefone, o WhatsApp pergunta para quem enviar.
+export const waTo = (phone, message) =>
+  `https://wa.me/${phone || ''}?text=${encodeURIComponent(message)}`;

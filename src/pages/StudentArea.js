@@ -35,7 +35,7 @@ const StudentArea = ({ teacher = false }) => {
     content = <p role="status">Carregando…</p>;
   } else if (!session) {
     content = <StudentLogin />;
-  } else if (needsPassword) {
+  } else if (needsPassword || session.user.user_metadata?.senha_provisoria) {
     content = <NewPassword onDone={() => setNeedsPassword(false)} />;
   } else if (teacher) {
     content = <Suspense fallback={<p role="status">Carregando…</p>}><TeacherDashboard key={session.user.id} userId={session.user.id} /></Suspense>;
