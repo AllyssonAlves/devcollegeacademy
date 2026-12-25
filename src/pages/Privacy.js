@@ -17,7 +17,7 @@ const Privacy = () => {
         <h2>Dados que usamos</h2>
         <ul>
           <li><strong>Contato pelo site:</strong> nome, curso de interesse, idade do aluno e mensagem. O formulário não guarda esses dados: ele abre o WhatsApp com a mensagem pronta, e o envio é feito por você.</li>
-          <li><strong>Área do Aluno:</strong> e-mail de acesso, nome do aluno, cursos em que está matriculado, módulos concluídos e projetos que ele cadastrar. A senha é guardada de forma protegida, e a escola não consegue vê-la.</li>
+          <li><strong>Área do Aluno:</strong> e-mail de acesso, nome do aluno, cursos em que está matriculado, aulas concluídas e projetos que ele cadastrar. A senha é guardada de forma protegida, e a escola não consegue vê-la.</li>
         </ul>
 
         <h2>Para que usamos</h2>

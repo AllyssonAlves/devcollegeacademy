@@ -25,7 +25,7 @@ npm run deploy
 | Cursos e módulos | `src/data/courses.js` |
 | WhatsApp, e-mail e conexão com o Supabase | `src/data/site.js` |
 | Planos e depoimentos | `src/context/AppContext.js` |
-| Tabelas e regras do banco | `supabase/area-do-aluno.sql` |
+| Tabelas e regras do banco | `supabase/` (rode os arquivos em ordem: `area-do-aluno.sql` e `02-progresso-por-aula.sql`) |
 
 Ao mudar planos ou depoimentos, aumente o número `DATA_VERSION` em `AppContext.js`.
 Se mudar a quantidade de módulos de um curso, atualize também a tabela `cursos` no Supabase.
