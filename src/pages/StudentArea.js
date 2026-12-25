@@ -1,56 +1,48 @@
-
-import React, { useState } from 'react';
-import { useApp } from '../context/AppContext';
+import React, { useEffect, useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import StudentProgress from '../components/student/StudentProgress';
 import StudentLogin from '../components/student/StudentLogin';
-import StudentPortfolio from '../components/student/StudentPortfolio';
-import StudentAchievements from '../components/student/StudentAchievements';
+import NewPassword from '../components/student/NewPassword';
+import StudentDashboard from '../components/student/StudentDashboard';
+import { supabase, openedWithPasswordLink } from '../lib/supabase';
+import { waLink } from '../data/site';
 import '../styles/components.css';
 import '../styles/student-area.css';
 
 const StudentArea = () => {
-  const { students } = useApp();
-  const [loggedStudent, setLoggedStudent] = useState(null);
-  const handleLogout = () => setLoggedStudent(null);
+  const [session, setSession] = useState(undefined); // undefined = verificando
+  const [needsPassword, setNeedsPassword] = useState(openedWithPasswordLink);
 
-  // Sempre buscar o aluno atualizado do contexto pelo id
-  const currentStudent = loggedStudent
-    ? students.find(s => s.id === loggedStudent.id)
-    : null;
+  useEffect(() => { document.title = 'Área do Aluno | DevCollege Academy'; }, []);
+
+  useEffect(() => {
+    if (!supabase) return undefined;
+    const { data } = supabase.auth.onAuthStateChange((event, next) => {
+      if (event === 'PASSWORD_RECOVERY') setNeedsPassword(true);
+      setSession(next);
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  let content;
+  if (!supabase) {
+    content = <p>A Área do Aluno está em preparação. <a className="sp-link" href={waLink('Olá! Sou aluno da DevCollege e preciso de ajuda.')} target="_blank" rel="noopener noreferrer">Falar com a escola</a></p>;
+  } else if (session === undefined) {
+    content = <p role="status">Carregando…</p>;
+  } else if (!session) {
+    content = <StudentLogin />;
+  } else if (needsPassword) {
+    content = <NewPassword onDone={() => setNeedsPassword(false)} />;
+  } else {
+    content = <StudentDashboard key={session.user.id} userId={session.user.id} />;
+  }
 
   return (
     <div className="student-area">
       <Header />
       <main className="student-dashboard container">
         <h1>Área do Aluno</h1>
-        {!loggedStudent ? (
-          <StudentLogin onLogin={setLoggedStudent} />
-        ) : (
-          <>
-            <div className="student-logged-info">
-              <span>Bem-vindo, {currentStudent?.name || ''}!</span>
-              <button className="btn btn-secondary" onClick={handleLogout} style={{marginLeft:8}}>Sair</button>
-            </div>
-            <section className="student-section">
-              <h2>Dashboard de Progresso</h2>
-              <StudentProgress student={currentStudent} />
-            </section>
-            <section className="student-section">
-              <h2>Portfolio de Projetos</h2>
-              <StudentPortfolio student={currentStudent} />
-            </section>
-            <section className="student-section">
-              <h2>Certificados Digitais</h2>
-              <div className="student-certificates-placeholder">(Certificados para download aqui)</div>
-            </section>
-            <section className="student-section">
-              <h2>Conquistas e Gamificação</h2>
-              <StudentAchievements student={currentStudent} />
-            </section>
-          </>
-        )}
+        {content}
       </main>
       <Footer />
     </div>
@@ -58,4 +50,3 @@ const StudentArea = () => {
 };
 
 export default StudentArea;
-

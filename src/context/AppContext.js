@@ -39,48 +39,8 @@ const initialState = {
       popular: true
     }
   ],
-  students: [
-    {
-      id: 1,
-      name: 'João Silva',
-      email: 'joao@email.com',
-      age: '10',
-      course: 'Programação para Iniciantes',
-      plan: 'Premium',
-      planPrice: 249,
-      status: 'active',
-      progress: 75,
-      enrollmentDate: '2024-01-15',
-      projects: [],
-      achievements: [
-        {
-          id: 1,
-          name: 'Primeiro Projeto',
-          description: 'Você cadastrou seu primeiro projeto!',
-          icon: '🏅',
-          unlocked: true,
-          date: '2025-10-11'
-        },
-        {
-          id: 2,
-          name: 'Perfil Completo',
-          description: 'Seu perfil está completo!',
-          icon: '📝',
-          unlocked: false
-        },
-        {
-          id: 3,
-          name: '100% Progresso',
-          description: 'Você concluiu um curso!',
-          icon: '🎓',
-          unlocked: false
-        }
-      ]
-        ,
-        // Track which lesson index the student has last completed (0-based). Next lesson = index + 1
-        currentLessonIndex: 8
-    }
-  ],
+  // Os alunos de verdade ficam no Supabase. Esta lista é usada só pelo painel local.
+  students: [],
   // Inclua aqui somente depoimentos reais e autorizados pela família.
   // Formato: { id, name, age, course, text }. Com a lista vazia, a seção não aparece.
   testimonials: [],

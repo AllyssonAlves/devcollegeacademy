@@ -263,3 +263,27 @@
     margin-bottom: 1.2rem;
   }
 }
+
+/* Área do Aluno com login */
+.student-area main h1 { color: var(--dark-color); }
+.student-section h2, .student-login-form label, .project-form label { color: var(--dark-color); }
+.link-button { background: none; color: #1d4ed8; font-weight: 600; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
+.sp-link { color: #1d4ed8; text-decoration: underline; }
+.login-error { color: #b91c1c; }
+.login-error:empty, .login-notice:empty { display: none; }
+.login-notice { color: #166534; margin-top: .5rem; }
+.sp-courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; align-items: start; }
+.sp-course { border: 1px solid #dbe3f0; border-radius: 12px; padding: 1.25rem; background: #fff; }
+.sp-course h3 { font-size: 1.3rem; margin-bottom: .75rem; color: var(--dark-color); }
+.sp-bar { height: 12px; border-radius: 6px; background: #e2e8f0; overflow: hidden; }
+.sp-bar span { display: block; height: 100%; background: #1d4ed8; transition: width .3s; }
+.sp-summary { margin: .75rem 0; color: #4b5563; }
+.sp-modules { list-style: none; }
+.sp-modules label { display: flex; gap: .75rem; align-items: flex-start; padding: .6rem 0; border-top: 1px solid #eef2f7; cursor: pointer; }
+.sp-modules input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: #1d4ed8; }
+.portfolio-list { margin-top: 1.25rem; }
+.portfolio-info h4 { color: var(--dark-color); }
+.portfolio-info p { overflow-wrap: anywhere; white-space: pre-line; }
+.portfolio-info > a { color: #1d4ed8; text-decoration: underline; }
+.sp-card-actions { display: flex; gap: 1.25rem; }
+@media (max-width: 700px) { .student-dashboard.container { padding: 1.25rem 1rem; } }

@@ -1,80 +1,35 @@
 import React, { useState } from 'react';
-import { useApp } from '../../context/AppContext';
 import ProjectForm from './ProjectForm';
 
-const StudentPortfolio = ({ student }) => {
-  const { dispatch, actions } = useApp();
-  const [showForm, setShowForm] = useState(false);
-  const [editProject, setEditProject] = useState(null);
+const StudentPortfolio = ({ projects, busy, onSave, onDelete }) => {
+  const [editing, setEditing] = useState(null); // null, 'new' ou o projeto
 
-  if (!student) return null;
-  const projects = student.projects || [];
-
-  const handleAdd = () => {
-    setEditProject(null);
-    setShowForm(true);
+  const save = async (data) => {
+    const ok = await onSave(editing === 'new' ? null : editing.id, data);
+    if (ok) setEditing(null);
   };
-  const handleEdit = (project) => {
-    setEditProject(project);
-    setShowForm(true);
-  };
-  const handleDelete = (projectId) => {
-    if (window.confirm('Deseja remover este projeto?')) {
-      dispatch({
-        type: actions.DELETE_PROJECT,
-        payload: { studentId: student.id, projectId }
-      });
-    }
-  };
-  const handleSubmit = (form) => {
-    if (editProject) {
-      dispatch({
-        type: actions.UPDATE_PROJECT,
-        payload: { studentId: student.id, project: { ...editProject, ...form } }
-      });
-    } else {
-      dispatch({
-        type: actions.ADD_PROJECT,
-        payload: { studentId: student.id, project: form }
-      });
-    }
-    setShowForm(false);
-    setEditProject(null);
-  };
-  const handleCancel = () => {
-    setShowForm(false);
-    setEditProject(null);
+  const remove = (p) => {
+    if (window.confirm(`Remover o projeto "${p.titulo}"?`)) onDelete(p.id);
   };
 
   return (
     <div className="student-portfolio">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <span style={{ fontWeight: 600, color: '#6c63ff' }}>Meus Projetos</span>
-        <button className="btn btn-primary" onClick={handleAdd} style={{ minWidth: 120 }}>Adicionar Projeto</button>
-      </div>
-      {showForm && (
-        <ProjectForm
-          onSubmit={handleSubmit}
-          onCancel={handleCancel}
-          initialData={editProject}
-        />
+      {editing ? (
+        <ProjectForm key={editing === 'new' ? 'new' : editing.id} initial={editing === 'new' ? null : editing} busy={busy} onSubmit={save} onCancel={() => setEditing(null)} />
+      ) : (
+        <button type="button" className="btn btn-primary" onClick={() => setEditing('new')}>Adicionar projeto</button>
       )}
+      {projects.length === 0 && !editing && <p className="sp-summary">Você ainda não adicionou projetos.</p>}
       <div className="portfolio-list">
-        {projects.length === 0 && <div style={{ color: '#7b8794', padding: 16 }}>Nenhum projeto cadastrado ainda.</div>}
-        {projects.map(project => (
-          <div className="portfolio-card" key={project.id}>
-            <div className="portfolio-image">
-              {project.image && <img src={project.image} alt={project.title} />}
-            </div>
+        {projects.map((p) => (
+          <div className="portfolio-card" key={p.id}>
             <div className="portfolio-info">
-              <h4>{project.title}</h4>
-              <p>{project.description}</p>
-              {project.link && (
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="portfolio-link">Ver Projeto</a>
-              )}
-              <div className="card-actions" style={{ marginTop: 10 }}>
-                <button className="btn btn-secondary" onClick={() => handleEdit(project)} style={{ fontSize: '0.95rem' }}>Editar</button>
-                <button className="btn btn-accent" onClick={() => handleDelete(project.id)} style={{ fontSize: '0.95rem' }}>Remover</button>
+              <h4>{p.titulo}</h4>
+              <p>{p.descricao}</p>
+              {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer">Abrir projeto</a>}
+              <div className="sp-card-actions">
+                <button type="button" className="link-button" onClick={() => setEditing(p)}>Editar</button>
+                <button type="button" className="link-button" disabled={busy} onClick={() => remove(p)}>Remover</button>
               </div>
             </div>
           </div>

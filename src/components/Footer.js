@@ -46,6 +46,7 @@ const Footer = () => {
               <li><a href={waLink('Olá! Gostaria de saber mais sobre os cursos da DevCollege Academy.')} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.phone}</a></li>
               <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
               <li><Link to="/aluno">Área do Aluno</Link></li>
+              <li><Link to="/privacidade">Privacidade</Link></li>
             </ul>
           </div>
         </div>

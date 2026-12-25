@@ -13,9 +13,8 @@ const router = createRouter(
     { path: '*', element: <App /> },
   ],
   {
-    // Use a root basename during development to make local routes simple
-    // and keep the GitHub Pages basename in production builds
-    basename: process.env.NODE_ENV === 'development' || process.env.REACT_APP_PREVIEW === 'true' ? '/' : '/devcollegeacademy',
+    // Mesmo endereço no computador (npm start) e no GitHub Pages
+    basename: process.env.REACT_APP_PREVIEW === 'true' ? '/' : (process.env.PUBLIC_URL || '/'),
     // Opt-in to upcoming v7 behavior to avoid the runtime warning
     future: { v7_startTransition: true },
   }

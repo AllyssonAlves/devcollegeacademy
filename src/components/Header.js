@@ -14,7 +14,7 @@ const Header = () => {
   const prevFocusedRef = useRef(null);
 
   const { siteConfig } = useApp();
-  const staticLogoPath = process.env.PUBLIC_URL + '/assets/logo4.png';
+  const staticLogoPath = process.env.PUBLIC_URL + '/assets/logo-site.png';
   const [logoError, setLogoError] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen((v) => !v);

@@ -1,63 +1,32 @@
 import React, { useState } from 'react';
 
-const defaultForm = {
-  title: '',
-  description: '',
-  link: '',
-  image: ''
-};
-
-const ProjectForm = ({ onSubmit, onCancel, initialData }) => {
-  const [form, setForm] = useState(initialData || defaultForm);
-  const [imagePreview, setImagePreview] = useState(initialData?.image || '');
-
-  const handleChange = e => {
-    const { name, value } = e.target;
-    setForm(f => ({ ...f, [name]: value }));
-  };
-
-  const handleImage = e => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setForm(f => ({ ...f, image: reader.result }));
-        setImagePreview(reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleSubmit = e => {
+const ProjectForm = ({ initial, busy, onSubmit, onCancel }) => {
+  const [form, setForm] = useState({
+    titulo: initial?.titulo || '', descricao: initial?.descricao || '', link: initial?.link || ''
+  });
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = (e) => {
     e.preventDefault();
-    if (!form.title || !form.description) return;
-    onSubmit(form);
-    setForm(defaultForm);
-    setImagePreview('');
+    onSubmit({ titulo: form.titulo.trim(), descricao: form.descricao.trim(), link: form.link.trim() || null });
   };
 
   return (
-    <form className="project-form" onSubmit={handleSubmit}>
+    <form className="project-form" onSubmit={submit}>
       <div className="form-group">
-        <label htmlFor="project-title">Título</label>
-        <input id="project-title" name="title" value={form.title} onChange={handleChange} required />
+        <label htmlFor="p-titulo">Nome do projeto</label>
+        <input id="p-titulo" name="titulo" type="text" maxLength={120} pattern=".*\S.*" value={form.titulo} onChange={change} required />
       </div>
       <div className="form-group">
-        <label htmlFor="project-description">Descrição</label>
-        <textarea id="project-description" name="description" value={form.description} onChange={handleChange} required />
+        <label htmlFor="p-descricao">O que ele faz</label>
+        <textarea id="p-descricao" name="descricao" maxLength={2000} value={form.descricao} onChange={change} required />
       </div>
       <div className="form-group">
-        <label htmlFor="project-link">Link do Projeto (opcional)</label>
-        <input id="project-link" name="link" value={form.link} onChange={handleChange} />
-      </div>
-      <div className="form-group">
-        <label htmlFor="project-image">Imagem do Projeto</label>
-        <input id="project-image" type="file" accept="image/*" onChange={handleImage} />
-        {imagePreview && <img src={imagePreview} alt="Preview" className="project-image-preview" />}
+        <label htmlFor="p-link">Link (opcional)</label>
+        <input id="p-link" name="link" type="url" pattern="https?://.*" title="O link deve começar com https://" placeholder="https://" value={form.link} onChange={change} />
       </div>
       <div className="form-actions">
-        <button type="submit" className="btn btn-primary">Salvar</button>
-        {onCancel && <button type="button" className="btn btn-secondary" onClick={onCancel}>Cancelar</button>}
+        <button type="submit" className="btn btn-primary" disabled={busy}>Salvar</button>
+        <button type="button" className="btn btn-secondary" onClick={onCancel}>Cancelar</button>
       </div>
     </form>
   );

@@ -6,6 +6,13 @@ export const CONTACT = {
   address: 'Atendimento remoto'
 };
 
+// Conexão da Área do Aluno com o Supabase. Estes dois dados são públicos: quem protege
+// as informações são as regras do banco. Nunca coloque aqui a chave secreta (sb_secret_...).
+export const SUPABASE = {
+  url: 'https://illsfmgzrawdoaouakzl.supabase.co',
+  key: 'sb_publishable_GmG90_EtFKTFjvZbqD8KbQ_kCkTl1_g'
+};
+
 // Endereço de um arquivo da pasta public, também quando o site fica em um subdiretório
 export const assetUrl = (path = '') => {
   const base = process.env.PUBLIC_URL || '';

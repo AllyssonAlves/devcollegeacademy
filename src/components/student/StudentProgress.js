@@ -1,83 +1,34 @@
 import React from 'react';
-import { useApp } from '../../context/AppContext';
-import '../../styles/components.css';
-import '../../styles/student-area.css';
 
-const StudentProgress = ({ student }) => {
-  const { courses } = useApp();
-  if (!student) {
-    return <div>Nenhum aluno encontrado.</div>;
-  }
-  // Encontrar curso do aluno
-  const course = courses.find(c => c.title === student.course);
-  const lessons = course?.lessons || [];
-  const nextLessonIndex = (student.currentLessonIndex || 0);
-  const nextLesson = lessons[nextLessonIndex] || null;
-  const { dispatch, actions } = useApp();
-
-  const handleAdvanceLesson = () => {
-    dispatch({ type: actions.ADVANCE_LESSON, payload: { studentId: student.id } });
-  };
-  const pct = Math.max(0, Math.min(100, student.progress || 0));
-  const radius = 48; // circle radius
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (pct / 100) * circumference;
+// Um curso do aluno, com os módulos que ele já concluiu.
+const StudentProgress = ({ course, active, done, busy, onToggle }) => {
+  const modules = course.lessons;
+  const count = modules.filter((_, i) => done.has(i + 1)).length;
+  const pct = Math.round((count / modules.length) * 100);
+  const nextIndex = modules.findIndex((_, i) => !done.has(i + 1));
 
   return (
-    <div className="student-progress">
-      <div className="progress-ring" aria-hidden>
-        <svg width="116" height="116" viewBox="0 0 116 116">
-          <defs>
-            <linearGradient id="g1" x1="0%" x2="100%">
-              <stop offset="0%" stopColor="#6c63ff" />
-              <stop offset="100%" stopColor="#48c6ef" />
-            </linearGradient>
-          </defs>
-          <g transform="translate(58,58)">
-            <circle r={radius} fill="none" stroke="#eef3ff" strokeWidth="10" />
-            <circle
-              r={radius}
-              fill="none"
-              stroke="url(#g1)"
-              strokeWidth="10"
-              strokeDasharray={`${circumference} ${circumference}`}
-              strokeDashoffset={offset}
-              strokeLinecap="round"
-            />
-          </g>
-        </svg>
-        <div className="progress-percentage">
-          <span className="value">{pct}%</span>
-          <span className="label">Progresso</span>
-        </div>
+    <article className="sp-course">
+      <h3>{course.title}</h3>
+      <div className="sp-bar" role="progressbar" aria-label={`Progresso em ${course.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+        <span style={{ width: `${pct}%` }} />
       </div>
-
-      <div className="progress-details" style={{flex:1}}>
-        <h3 style={{marginTop:0}}>Progresso do Curso</h3>
-        <div className="muted"><strong>Curso:</strong> {course ? course.title : student.course}</div>
-        <div className="muted" style={{marginTop:6}}><strong>Status:</strong> {student.progress === 100 ? 'Concluído' : 'Em andamento'}</div>
-        <div style={{marginTop:12}}>
-          <strong>Início:</strong> <span className="muted">{student.enrollmentDate}</span> &nbsp; • &nbsp; <strong>Plano:</strong> <span className="muted">{student.plan}</span>
-        </div>
-
-        <div className="next-lesson" style={{marginTop:12}}>
-          <h4 style={{margin:'8px 0'}}>Próxima Aula</h4>
-          {nextLesson ? (
-            <div style={{display:'flex', alignItems:'center', justifyContent:'space-between', gap:12}}>
-              <div style={{flex:1}}>
-                <div style={{fontWeight:800}}>{nextLesson.title}</div>
-                <div className="muted" style={{fontSize:'0.95rem'}}>{nextLesson.description}</div>
-              </div>
-              <div className="card-actions">
-                <button className="btn btn-primary" onClick={handleAdvanceLesson}>Marcar como concluída</button>
-              </div>
-            </div>
-          ) : (
-            <div>Parabéns! Todas as aulas concluídas.</div>
-          )}
-        </div>
-      </div>
-    </div>
+      <p className="sp-summary">
+        {count} de {modules.length} módulos concluídos.{' '}
+        {nextIndex === -1 ? <strong>Curso completo! Fale com a escola sobre o certificado.</strong> : <>Próximo: <strong>{modules[nextIndex].title}</strong></>}
+      </p>
+      {!active && <p className="sp-summary">Matrícula pausada. Fale com a escola para continuar.</p>}
+      <ol className="sp-modules">
+        {modules.map((m, i) => (
+          <li key={m.id}>
+            <label>
+              <input type="checkbox" checked={done.has(i + 1)} disabled={busy || !active} onChange={(e) => onToggle(course.slug, i + 1, e.target.checked)} />
+              <span>{i + 1}. {m.title}</span>
+            </label>
+          </li>
+        ))}
+      </ol>
+    </article>
   );
 };
 

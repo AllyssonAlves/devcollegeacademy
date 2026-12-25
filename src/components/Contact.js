@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { CONTACT, waLink } from '../data/site';
 import '../styles/components.css';
@@ -68,6 +69,7 @@ const Contact = () => {
               <textarea id="c-message" name="message" rows="3" value={form.message} onChange={onChange} />
             </div>
             <button type="submit" className="btn btn-primary btn-full">Continuar no WhatsApp</button>
+            <p className="form-note">O site não guarda esses dados. Veja a <Link to="/privacidade">política de privacidade</Link>.</p>
           </form>
         </div>
       </div>
