@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { findCourse } from '../../data/courses';
 import { LESSONS } from '../../data/lessons';
 import { waLink } from '../../data/site';
+import { doneMap } from '../../lib/progress';
 import StudentProgress from './StudentProgress';
 import StudentPortfolio from './StudentPortfolio';
 
@@ -14,14 +16,17 @@ const StudentDashboard = ({ userId }) => {
 
   const load = useCallback(async () => {
     setFailed(false);
-    const [perfil, matriculas, aulas, projetos] = await Promise.all([
+    const [perfil, matriculas, aulas, projetos, turmas, gravacoes, professor] = await Promise.all([
       supabase.from('perfis').select('nome').eq('id', userId).maybeSingle(),
-      supabase.from('matriculas').select('curso_slug, ativa, iniciada_em').eq('aluno_id', userId).order('ativa', { ascending: false }).order('iniciada_em'),
+      supabase.from('matriculas').select('curso_slug, ativa, iniciada_em, turma_id').eq('aluno_id', userId).order('ativa', { ascending: false }).order('iniciada_em'),
       supabase.from('aulas_concluidas').select('curso_slug, modulo, aula, concluida_em').eq('aluno_id', userId),
-      supabase.from('projetos').select('id, titulo, descricao, link').eq('aluno_id', userId).order('criado_em', { ascending: false })
+      supabase.from('projetos').select('id, titulo, descricao, link').eq('aluno_id', userId).order('criado_em', { ascending: false }),
+      supabase.from('turmas').select('id, nome, horario, link_aula, link_classroom'),
+      supabase.from('gravacoes').select('id, turma_id, modulo, aula, link, gravada_em').order('gravada_em').order('modulo').order('aula'),
+      supabase.from('professores').select('id').eq('id', userId)
     ]);
-    if ([perfil, matriculas, aulas, projetos].some((r) => r.error)) { setFailed(true); return; }
-    setData({ nome: perfil.data?.nome || 'Aluno', matriculas: matriculas.data, aulas: aulas.data, projetos: projetos.data });
+    if ([perfil, matriculas, aulas, projetos, turmas, gravacoes, professor].some((r) => r.error)) { setFailed(true); return; }
+    setData({ nome: perfil.data?.nome || 'Aluno', matriculas: matriculas.data, aulas: aulas.data, projetos: projetos.data, turmas: turmas.data, gravacoes: gravacoes.data, professor: professor.data.length > 0 });
   }, [userId]);
 
   useEffect(() => { load(); }, [load]);
@@ -77,6 +82,7 @@ const StudentDashboard = ({ userId }) => {
         <span>Olá, {data.nome}!</span>
         <button type="button" className="btn btn-secondary" onClick={() => supabase.auth.signOut({ scope: 'local' })}>Sair</button>
       </div>
+      {data.professor && <p><Link className="sp-link" to="/professor">Abrir o painel do professor</Link></p>}
       <div role="alert" className="login-error">{error}</div>
       <section className="student-section">
         <h2>{enrolled.length > 1 ? 'Meus cursos' : 'Meu curso'}</h2>
@@ -88,9 +94,10 @@ const StudentDashboard = ({ userId }) => {
             <StudentProgress
               key={m.curso_slug}
               course={m.course}
-              modules={LESSONS[m.curso_slug]}
               enrollment={m}
-              done={new Map(data.aulas.filter((x) => x.curso_slug === m.curso_slug).map((x) => [`${x.modulo}-${x.aula}`, x.concluida_em]))}
+              group={data.turmas.find((t) => t.id === m.turma_id)}
+              recordings={data.gravacoes.filter((g) => g.turma_id === m.turma_id)}
+              done={doneMap(data.aulas, null, m.curso_slug)}
               onToggle={toggle}
             />
           ))}

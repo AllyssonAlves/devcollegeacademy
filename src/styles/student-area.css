@@ -314,3 +314,13 @@
 .sp-module .sp-modules { padding-left: 1.25rem; }
 .sp-project { padding: .75rem 0 1rem 1.25rem; margin: 0; color: #4b5563; }
 .sp-body > .sp-link { display: inline-block; padding: 1rem 0 0; }
+
+/* Turma e gravações */
+.sp-group { border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; margin-top: 1.5rem; }
+.sp-group h4 { color: var(--dark-color); font-size: 1.2rem; }
+.sp-group p { color: #4b5563; margin: .25rem 0 0; }
+.sp-group-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: .75rem; }
+.sp-group-links:empty { display: none; }
+.sp-watch { display: inline-block; padding: .5rem 0; font-weight: 600; text-align: left; }
+.sp-modules .sp-watch { margin-left: calc(20px + .75rem); padding: 0 0 .75rem; }
+.sp-recording iframe { display: block; width: 100%; max-width: 760px; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #0f172a; margin-bottom: 1rem; }

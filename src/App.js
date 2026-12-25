@@ -23,7 +23,8 @@ function App() {
           {(process.env.NODE_ENV === 'development' || process.env.REACT_APP_ENABLE_ADMIN === 'true') && (
             <Route path="/admin" element={<Admin />} />
           )}
-          <Route path="/aluno" element={<StudentArea />} />
+          <Route path="/aluno" element={<StudentArea key="aluno" />} />
+          <Route path="/professor" element={<StudentArea key="professor" teacher />} />
           <Route path="/cursos" element={<Courses />} />
           <Route path="/cursos/:slug" element={<CourseDetail />} />
           <Route path="/privacidade" element={<Privacy />} />

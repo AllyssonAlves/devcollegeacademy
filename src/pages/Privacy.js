@@ -17,7 +17,8 @@ const Privacy = () => {
         <h2>Dados que usamos</h2>
         <ul>
           <li><strong>Contato pelo site:</strong> nome, curso de interesse, idade do aluno e mensagem. O formulário não guarda esses dados: ele abre o WhatsApp com a mensagem pronta, e o envio é feito por você.</li>
-          <li><strong>Área do Aluno:</strong> e-mail de acesso, nome do aluno, cursos em que está matriculado, aulas concluídas e projetos que ele cadastrar. A senha é guardada de forma protegida, e a escola não consegue vê-la.</li>
+          <li><strong>Área do Aluno:</strong> e-mail de acesso, nome do aluno, cursos em que está matriculado, turma, aulas concluídas e projetos que ele cadastrar. A senha é guardada de forma protegida, e a escola não consegue vê-la.</li>
+          <li><strong>Gravações das aulas:</strong> as aulas online podem ser gravadas, com a autorização do responsável, e mostrar nome, voz e imagem de quem participa. Elas servem para os alunos da turma reverem o conteúdo.</li>
         </ul>
 
         <h2>Para que usamos</h2>
@@ -28,7 +29,7 @@ const Privacy = () => {
         <p>Nos projetos, o aluno não deve publicar endereço, escola, telefone ou outros dados pessoais.</p>
 
         <h2>Onde os dados ficam</h2>
-        <p>Os dados da Área do Aluno ficam no Supabase, serviço de banco de dados, em servidores em São Paulo. Cada aluno só acessa os próprios dados. As conversas pelo WhatsApp seguem as regras do próprio WhatsApp. O site é hospedado no GitHub Pages e usa fontes do Google, serviços que recebem dados técnicos do acesso, como o endereço IP.</p>
+        <p>Os dados da Área do Aluno ficam no Supabase, serviço de banco de dados, em servidores em São Paulo. Cada aluno só acessa os próprios dados, e os professores da escola acessam os dados dos alunos para acompanhar as aulas. As aulas acontecem no Google Meet, e as gravações ficam no YouTube, como vídeos não listados, ou no Google Drive. Ao assistir, o aluno também segue as regras do Google. As conversas pelo WhatsApp seguem as regras do próprio WhatsApp. O site é hospedado no GitHub Pages e usa fontes do Google, serviços que recebem dados técnicos do acesso, como o endereço IP.</p>
 
         <h2>Armazenamento no navegador</h2>
         <p>O site guarda no seu navegador apenas o necessário para funcionar, como manter o aluno conectado. Ao clicar em Sair, o acesso é encerrado naquele aparelho.</p>

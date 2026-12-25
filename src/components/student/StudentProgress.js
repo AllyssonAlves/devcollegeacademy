@@ -1,32 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { waLink } from '../../data/site';
+import { formatDate } from '../../lib/dates';
+import { summarize } from '../../lib/progress';
+import ModuleList from './ModuleList';
+import Recording from './Recording';
 
-const formatDate = (value) => {
-  // Datas sem horário (AAAA-MM-DD) são lidas como dia local, para não voltar um dia
-  const date = value.length === 10 ? new Date(`${value}T12:00:00`) : new Date(value);
-  return date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
-};
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 // Curso em que o aluno está matriculado: status, próxima aula e módulos.
-const StudentProgress = ({ course, modules, enrollment, done, onToggle }) => {
+const StudentProgress = ({ course, enrollment, group, recordings, done, onToggle }) => {
   const active = enrollment.ativa;
-  const isDone = (m, a) => done.has(`${m}-${a}`);
-  const list = modules.map((mod, i) => ({
-    ...mod,
-    number: i + 1,
-    title: course.lessons[i].title,
-    count: mod.lessons.filter((_, j) => isDone(i + 1, j + 1)).length
-  }));
-  const total = list.reduce((n, m) => n + m.lessons.length, 0);
-  const count = list.reduce((n, m) => n + m.count, 0);
-  const pct = count === total ? 100 : Math.min(99, Math.round((count / total) * 100));
+  const { modules: list, total, count, current, isDone, pct, nextLesson, last } = summarize(course, done);
   const modulesDone = list.filter((m) => m.count === m.lessons.length).length;
-
-  const current = list.find((m) => m.count < m.lessons.length);
-  const nextIndex = current ? current.lessons.findIndex((_, j) => !isDone(current.number, j + 1)) : -1;
-  const last = [...done.values()].sort().pop();
+  const latest = recordings[recordings.length - 1];
 
   let status = 'Em andamento';
   if (!current) status = 'Concluído';
@@ -54,6 +41,17 @@ const StudentProgress = ({ course, modules, enrollment, done, onToggle }) => {
         </div>
         {last && <p className="sp-last">Última aula concluída em {formatDate(last)}</p>}
 
+        {active && group && (
+          <div className="sp-group">
+            <h4>Turma {group.nome}</h4>
+            {group.horario && <p>{group.horario}</p>}
+            <div className="sp-group-links">
+              {group.link_aula && <a className="btn btn-primary" href={group.link_aula} target="_blank" rel="noopener noreferrer">Entrar na aula</a>}
+              {group.link_classroom && <a className="sp-link" href={group.link_classroom} target="_blank" rel="noopener noreferrer">Abrir no Google Classroom</a>}
+            </div>
+            {latest && <Recording link={latest.link} title={list[latest.modulo - 1].lessons[latest.aula - 1]} label={`Assistir à última gravação, de ${formatDate(latest.gravada_em)}`} />}
+          </div>
+        )}
         {!current && (
           <div className="sp-next">
             <h4>Parabéns, você completou o curso!</h4>
@@ -69,34 +67,14 @@ const StudentProgress = ({ course, modules, enrollment, done, onToggle }) => {
         )}
         {current && active && (
           <div className="sp-next">
-            <p>{count === 0 ? 'Comece por aqui' : 'Continue daqui'}: módulo {current.number}, aula {nextIndex + 1}</p>
-            <h4>{current.lessons[nextIndex]}</h4>
-            <button type="button" className="btn btn-primary" onClick={() => onToggle(course.slug, current.number, nextIndex + 1, true)}>Marcar como concluída</button>
+            <p>{count === 0 ? 'Comece por aqui' : 'Continue daqui'}: módulo {current.number}, aula {nextLesson}</p>
+            <h4>{current.lessons[nextLesson - 1]}</h4>
+            <button type="button" className="btn btn-primary" onClick={() => onToggle(course.slug, current.number, nextLesson, true)}>Marcar como concluída</button>
           </div>
         )}
 
         <h4 className="sp-list-title">Módulos</h4>
-        {list.map((m) => (
-          <details key={m.number} className="sp-module">
-            <summary>
-              <span className="sp-module-title">{m.number}. {m.title}</span>
-              <span className={m.count === m.lessons.length ? 'sp-ok' : ''}>
-                {m.count === m.lessons.length ? '✓ Concluído' : m.count === 0 ? 'Não iniciado' : `${m.count} de ${m.lessons.length} aulas`}
-              </span>
-            </summary>
-            <ol className="sp-modules">
-              {m.lessons.map((title, j) => (
-                <li key={title}>
-                  <label>
-                    <input type="checkbox" checked={isDone(m.number, j + 1)} disabled={!active} onChange={(e) => onToggle(course.slug, m.number, j + 1, e.target.checked)} />
-                    <span>Aula {j + 1}: {title}</span>
-                  </label>
-                </li>
-              ))}
-            </ol>
-            <p className="sp-project"><strong>Projeto do módulo:</strong> {m.project}</p>
-          </details>
-        ))}
+        <ModuleList modules={list} isDone={isDone} disabled={!active} recordings={recordings} onToggle={(m, a, checked) => onToggle(course.slug, m, a, checked)} />
         <Link className="sp-link" to={`/cursos/${course.slug}`}>Ver a página do curso</Link>
       </div>
     </article>

@@ -25,7 +25,7 @@ npm run deploy
 | Cursos e módulos | `src/data/courses.js` |
 | WhatsApp, e-mail e conexão com o Supabase | `src/data/site.js` |
 | Planos e depoimentos | `src/context/AppContext.js` |
-| Tabelas e regras do banco | `supabase/` (rode os arquivos em ordem: `area-do-aluno.sql` e `02-progresso-por-aula.sql`) |
+| Tabelas e regras do banco | `supabase/` (rode os arquivos em ordem: `area-do-aluno.sql`, `02-...` e `03-...`) |
 
 Ao mudar planos ou depoimentos, aumente o número `DATA_VERSION` em `AppContext.js`.
 Se mudar a quantidade de módulos de um curso, atualize também a tabela `cursos` no Supabase.
@@ -34,12 +34,15 @@ Se mudar a quantidade de módulos de um curso, atualize também a tabela `cursos
 
 1. No Supabase, abra **Authentication > Users > Add user > Create new user**.
 2. Informe o e-mail e uma senha provisória e marque **Auto Confirm User**.
-3. No **SQL Editor**, faça a matrícula:
+3. No site, abra `/professor`: a conta aparece como "Sem curso". Coloque o nome e faça a matrícula.
+
+## Painel do professor
+
+Fica em `/professor` e usa o mesmo login da Área do Aluno. Para liberar um professor, crie a conta dele no Supabase e rode no **SQL Editor**:
 
 ```sql
-select escola.matricular('email@exemplo.com', 'Nome do Aluno', 'python');
+select escola.tornar_professor('email@exemplo.com');
 ```
 
-Cursos: `programacao-web`, `python`, `inteligencia-artificial` e `programacao-de-aplicativos`.
-
-Para pausar uma matrícula, mude `ativa` para `false` na tabela `matriculas`.
+Depois de cada aula: suba a gravação no YouTube como **Não listado**, abra a turma no painel e clique em **Registrar aula dada**.
+Vídeo "não listado" não aparece em buscas, mas abre para qualquer pessoa que tenha o link.

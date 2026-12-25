@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import StudentLogin from '../components/student/StudentLogin';
@@ -9,11 +9,15 @@ import { waLink } from '../data/site';
 import '../styles/components.css';
 import '../styles/student-area.css';
 
-const StudentArea = () => {
+const TeacherDashboard = lazy(() => import('../components/teacher/TeacherDashboard'));
+
+// A mesma conta e o mesmo login servem para /aluno e /professor
+const StudentArea = ({ teacher = false }) => {
+  const title = teacher ? 'Painel do professor' : 'Área do Aluno';
   const [session, setSession] = useState(undefined); // undefined = verificando
   const [needsPassword, setNeedsPassword] = useState(openedWithPasswordLink);
 
-  useEffect(() => { document.title = 'Área do Aluno | DevCollege Academy'; }, []);
+  useEffect(() => { document.title = `${title} | DevCollege Academy`; }, [title]);
 
   useEffect(() => {
     if (!supabase) return undefined;
@@ -33,6 +37,8 @@ const StudentArea = () => {
     content = <StudentLogin />;
   } else if (needsPassword) {
     content = <NewPassword onDone={() => setNeedsPassword(false)} />;
+  } else if (teacher) {
+    content = <Suspense fallback={<p role="status">Carregando…</p>}><TeacherDashboard key={session.user.id} userId={session.user.id} /></Suspense>;
   } else {
     content = <StudentDashboard key={session.user.id} userId={session.user.id} />;
   }
@@ -41,7 +47,7 @@ const StudentArea = () => {
     <div className="student-area">
       <Header />
       <main className="student-dashboard container">
-        <h1>Área do Aluno</h1>
+        <h1>{title}</h1>
         {content}
       </main>
       <Footer />

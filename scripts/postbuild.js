@@ -40,6 +40,7 @@ const urls = [
   page('privacidade', 'Privacidade | DevCollege Academy', 'Quais dados a DevCollege Academy usa, para quê e como pedir a exclusão.')
 ];
 page('aluno', 'Área do Aluno | DevCollege Academy', 'Acesso dos alunos da DevCollege Academy.');
+page('professor', 'Painel do professor | DevCollege Academy', 'Acesso dos professores da DevCollege Academy.');
 fs.writeFileSync(path.join(build, '404.html'), html);
 fs.writeFileSync(path.join(build, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log(`postbuild: ${urls.length + 1} páginas, sitemap.xml e 404.html criados`);
+console.log(`postbuild: ${urls.length + 2} páginas, sitemap.xml e 404.html criados`);
