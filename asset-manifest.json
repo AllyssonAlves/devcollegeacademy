@@ -1,31 +1,35 @@
 {
   "files": {
     "main.css": "/devcollegeacademy/static/css/main.0c45623c.css",
-    "main.js": "/devcollegeacademy/static/js/main.bd21c7cd.js",
+    "main.js": "/devcollegeacademy/static/js/main.880f0c96.js",
     "static/css/941.415e478e.chunk.css": "/devcollegeacademy/static/css/941.415e478e.chunk.css",
     "static/js/941.50337f11.chunk.js": "/devcollegeacademy/static/js/941.50337f11.chunk.js",
-    "static/css/983.39997f13.chunk.css": "/devcollegeacademy/static/css/983.39997f13.chunk.css",
-    "static/js/983.4fc8ed5f.chunk.js": "/devcollegeacademy/static/js/983.4fc8ed5f.chunk.js",
+    "static/css/803.dccce221.chunk.css": "/devcollegeacademy/static/css/803.dccce221.chunk.css",
+    "static/js/803.f027338d.chunk.js": "/devcollegeacademy/static/js/803.f027338d.chunk.js",
     "static/js/239.90fe7a13.chunk.js": "/devcollegeacademy/static/js/239.90fe7a13.chunk.js",
     "static/js/213.42811879.chunk.js": "/devcollegeacademy/static/js/213.42811879.chunk.js",
     "static/js/455.ce0681c6.chunk.js": "/devcollegeacademy/static/js/455.ce0681c6.chunk.js",
+    "static/css/639.598c034e.chunk.css": "/devcollegeacademy/static/css/639.598c034e.chunk.css",
+    "static/js/639.54f1e2f0.chunk.js": "/devcollegeacademy/static/js/639.54f1e2f0.chunk.js",
     "static/js/635.2928c49f.chunk.js": "/devcollegeacademy/static/js/635.2928c49f.chunk.js",
     "static/js/874.d24a3758.chunk.js": "/devcollegeacademy/static/js/874.d24a3758.chunk.js",
     "index.html": "/devcollegeacademy/index.html",
     "main.0c45623c.css.map": "/devcollegeacademy/static/css/main.0c45623c.css.map",
-    "main.bd21c7cd.js.map": "/devcollegeacademy/static/js/main.bd21c7cd.js.map",
+    "main.880f0c96.js.map": "/devcollegeacademy/static/js/main.880f0c96.js.map",
     "941.415e478e.chunk.css.map": "/devcollegeacademy/static/css/941.415e478e.chunk.css.map",
     "941.50337f11.chunk.js.map": "/devcollegeacademy/static/js/941.50337f11.chunk.js.map",
-    "983.39997f13.chunk.css.map": "/devcollegeacademy/static/css/983.39997f13.chunk.css.map",
-    "983.4fc8ed5f.chunk.js.map": "/devcollegeacademy/static/js/983.4fc8ed5f.chunk.js.map",
+    "803.dccce221.chunk.css.map": "/devcollegeacademy/static/css/803.dccce221.chunk.css.map",
+    "803.f027338d.chunk.js.map": "/devcollegeacademy/static/js/803.f027338d.chunk.js.map",
     "239.90fe7a13.chunk.js.map": "/devcollegeacademy/static/js/239.90fe7a13.chunk.js.map",
     "213.42811879.chunk.js.map": "/devcollegeacademy/static/js/213.42811879.chunk.js.map",
     "455.ce0681c6.chunk.js.map": "/devcollegeacademy/static/js/455.ce0681c6.chunk.js.map",
+    "639.598c034e.chunk.css.map": "/devcollegeacademy/static/css/639.598c034e.chunk.css.map",
+    "639.54f1e2f0.chunk.js.map": "/devcollegeacademy/static/js/639.54f1e2f0.chunk.js.map",
     "635.2928c49f.chunk.js.map": "/devcollegeacademy/static/js/635.2928c49f.chunk.js.map",
     "874.d24a3758.chunk.js.map": "/devcollegeacademy/static/js/874.d24a3758.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.0c45623c.css",
-    "static/js/main.bd21c7cd.js"
+    "static/js/main.880f0c96.js"
   ]
 }
