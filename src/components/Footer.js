@@ -1,9 +1,11 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
+import { Link } from 'react-router-dom';
+import { CONTACT, waLink } from '../data/site';
 import '../styles/components.css';
 
 const Footer = () => {
-  const { siteConfig } = useApp();
+  const { siteConfig, courses } = useApp();
   return (
     <footer className="footer">
       <div className="container">
@@ -32,36 +34,22 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Cursos</h4>
             <ul>
-              <li><a href="#">Programação</a></li>
-              <li><a href="#">Games</a></li>
-              <li><a href="#">Robótica</a></li>
-              <li><a href="#">Desenvolvimento Web</a></li>
-              <li><a href="#">Apps Mobile</a></li>
+              {courses.map((course) => (
+                <li key={course.id}><Link to={course.slug ? `/cursos/${course.slug}` : '/cursos'}>{course.title}</Link></li>
+              ))}
             </ul>
           </div>
-          
+
           <div className="footer-section">
-            <h4>Institucional</h4>
+            <h4>Contato</h4>
             <ul>
-              <li><a href="#">Sobre nós</a></li>
-              <li><a href="#">Metodologia</a></li>
-              <li><a href="#">Professores</a></li>
-              <li><a href="#">Blog</a></li>
-              <li><a href="#">Trabalhe conosco</a></li>
-            </ul>
-          </div>
-          
-          <div className="footer-section">
-            <h4>Suporte</h4>
-            <ul>
-              <li><a href="#">FAQ</a></li>
-              <li><a href="#">Contato</a></li>
-              <li><a href="#">Política de Privacidade</a></li>
-              <li><a href="#">Termos de Uso</a></li>
+              <li><a href={waLink('Olá! Gostaria de saber mais sobre os cursos da DevCollege Academy.')} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.phone}</a></li>
+              <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+              <li><Link to="/aluno">Área do Aluno</Link></li>
             </ul>
           </div>
         </div>
-        
+
         <div className="footer-bottom">
           <p>&copy; {new Date().getFullYear()} DevCollege Academy. Todos os direitos reservados.</p>
           {process.env.REACT_APP_ENABLE_ADMIN === 'true' && (
@@ -75,4 +63,4 @@ const Footer = () => {
   );
 };
 
-export default Footer;
+export default Footer;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import Courses from '../components/Courses';
@@ -9,6 +9,7 @@ import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 
 const Home = () => {
+  useEffect(() => { document.title = 'DevCollege Academy - Cursos de Tecnologia para Crianças'; }, []);
   return (
     <div className="home">
       <Header />
@@ -23,4 +24,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default Home;

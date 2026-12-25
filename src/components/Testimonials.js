@@ -5,6 +5,8 @@ import '../styles/components.css';
 const Testimonials = () => {
   const { testimonials } = useApp();
 
+  if (testimonials.length === 0) return null;
+
   return (
     <section id="depoimentos" className="testimonials section">
       <div className="container">
@@ -38,16 +40,9 @@ const Testimonials = () => {
             </div>
           ))}
         </div>
-
-        {testimonials.length === 0 && (
-          <div className="empty-state">
-            <h3>Nenhum depoimento cadastrado</h3>
-            <p>Adicione depoimentos através do painel administrativo</p>
-          </div>
-        )}
       </div>
     </section>
   );
 };
 
-export default Testimonials;
+export default Testimonials;

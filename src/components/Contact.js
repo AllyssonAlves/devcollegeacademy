@@ -1,143 +1,74 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { CONTACT, waLink } from '../data/site';
 import '../styles/components.css';
 
+const EMPTY = { name: '', age: '', course: '', message: '' };
+
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-    interest: ''
-  });
+  const { courses } = useApp();
+  const [form, setForm] = useState(EMPTY);
+  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  // O site não tem servidor: o envio abre o WhatsApp com a mensagem pronta.
+  const text = [
+    `Olá! Meu nome é ${form.name}.`,
+    form.course && `Tenho interesse em: ${form.course}.`,
+    form.age && `Idade do aluno: ${form.age} anos.`,
+    form.message
+  ].filter(Boolean).join('\n');
 
-  const handleSubmit = (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
-    // Lógica para enviar o formulário
-    console.log('Formulário enviado:', formData);
-    alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      message: '',
-      interest: ''
-    });
+    window.open(waLink(text), '_blank', 'noopener');
   };
 
-  const { siteConfig } = useApp();
   return (
     <section id="contato" className="contact section">
       <div className="container">
         <div className="contact-content">
           <div className="contact-info">
-            <div className="section-title">
-              <h2>{siteConfig?.title || 'Entre em Contato'}</h2>
-            </div>
-            <p>{siteConfig?.description || 'Estamos aqui para tirar todas as suas dúvidas sobre nossos cursos e metodologia.'}</p>
+            <h2>Fale com a gente</h2>
+            <p>Tire dúvidas sobre os cursos ou agende uma aula experimental.</p>
             <div className="contact-details">
-              <div className="contact-item">
-                <div className="contact-icon">📧</div>
-                <div className="contact-text">
-                  <h4>Email</h4>
-                  <p>devcollegeacademy@gmail.com</p>
-                </div>
+              <div className="contact-text">
+                <h4>WhatsApp</h4>
+                <p><a href={waLink('Olá! Gostaria de saber mais sobre os cursos.')} target="_blank" rel="noopener noreferrer">{CONTACT.phone}</a></p>
               </div>
-              <div className="contact-item">
-                <div className="contact-icon">📞</div>
-                <div className="contact-text">
-                  <h4>Telefone</h4>
-                  <p>(88) 99481-4505</p>
-                </div>
+              <div className="contact-text">
+                <h4>E-mail</h4>
+                <p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
               </div>
-              <div className="contact-item">
-                <div className="contact-icon">📍</div>
-                <div className="contact-text">
-                  <h4>Endereço</h4>
-                  <p>Atendimento Remoto</p>
-                </div>
+              <div className="contact-text">
+                <h4>Atendimento</h4>
+                <p>Remoto</p>
               </div>
             </div>
           </div>
-          
-          <div className="contact-form-container">
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="form-group">
-                <input
-                  type="text"
-                  name="name"
-                  autoComplete="name"
-                  placeholder="Seu nome completo"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-              
-              <div className="form-group">
-                <input
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  placeholder="Seu melhor email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-              
-              <div className="form-group">
-                <input
-                  type="tel"
-                  name="phone"
-                  autoComplete="tel"
-                  placeholder="Seu telefone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                />
-              </div>
-              
-              <div className="form-group">
-                <select
-                  name="interest"
-                  autoComplete="off"
-                  value={formData.interest}
-                  onChange={handleChange}
-                  required
-                >
-                  <option value="">Seu principal interesse</option>
-                  <option value="programming">Programação</option>
-                  <option value="games">Criação de Games</option>
-                  <option value="robotics">Robótica</option>
-                  <option value="web">Desenvolvimento Web</option>
-                  <option value="apps">Apps Mobile</option>
-                  <option value="other">Outro</option>
-                </select>
-              </div>
-              
-              <div className="form-group">
-                <textarea
-                  name="message"
-                  autoComplete="off"
-                  placeholder="Sua mensagem"
-                  rows="4"
-                  value={formData.message}
-                  onChange={handleChange}
-                ></textarea>
-              </div>
-              
-              <button type="submit" className="btn btn-primary btn-full">
-                Enviar Mensagem
-              </button>
-            </form>
-          </div>
+
+          <form className="contact-form" onSubmit={onSubmit}>
+            <div className="form-group">
+              <label htmlFor="c-name">Nome do responsável</label>
+              <input id="c-name" name="name" autoComplete="name" value={form.name} onChange={onChange} required />
+            </div>
+            <div className="form-group">
+              <label htmlFor="c-course">Curso de interesse</label>
+              <select id="c-course" name="course" value={form.course} onChange={onChange} required>
+                <option value="">Escolha um curso</option>
+                {courses.map((c) => <option key={c.id} value={c.title}>{c.title}</option>)}
+                <option value="ajuda para escolher o curso">Ainda não sei</option>
+              </select>
+            </div>
+            <div className="form-group">
+              <label htmlFor="c-age">Idade do aluno</label>
+              <input id="c-age" name="age" type="number" inputMode="numeric" min="5" max="99" value={form.age} onChange={onChange} />
+            </div>
+            <div className="form-group">
+              <label htmlFor="c-message">Mensagem (opcional)</label>
+              <textarea id="c-message" name="message" rows="3" value={form.message} onChange={onChange} />
+            </div>
+            <button type="submit" className="btn btn-primary btn-full">Continuar no WhatsApp</button>
+          </form>
         </div>
       </div>
     </section>

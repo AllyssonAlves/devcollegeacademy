@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { waLink } from '../data/site';
 import '../styles/components.css';
 
 const Header = () => {
@@ -213,9 +214,6 @@ const Header = () => {
                 <a href="#planos" onClick={(e) => { e.preventDefault(); goToSection('planos'); }}>Planos</a>
               </li>
               <li>
-                <a href="#depoimentos" onClick={(e) => { e.preventDefault(); goToSection('depoimentos'); }}>Depoimentos</a>
-              </li>
-              <li>
                 <a href="#contato" onClick={(e) => { e.preventDefault(); goToSection('contato'); }}>Contato</a>
               </li>
               <li>
@@ -225,16 +223,7 @@ const Header = () => {
           </nav>
 
           <div className="header-actions">
-            {(() => {
-              const phoneRaw = siteConfig?.contact?.phone || '5588994814505';
-              const digits = (phoneRaw.match(/\\d+/g) || []).join('');
-              const base = digits ? `https://wa.me/${digits}` : 'https://wa.me/5588994814505';
-              const message = encodeURIComponent('Olá! Gostaria de me matricular nos cursos da DevCollege Academy.');
-              const wa = `${base}?text=${message}`;
-              return (
-                <a className="btn btn-primary" href={wa} target="_blank" rel="noopener noreferrer">Matricule-se</a>
-              );
-            })()}
+            <a className="btn btn-primary" href={waLink('Olá! Gostaria de me matricular nos cursos da DevCollege Academy.')} target="_blank" rel="noopener noreferrer">Matricule-se</a>
 
             <button ref={toggleButtonRef} className={`menu-toggle ${isMenuOpen ? 'open' : ''}`} onClick={toggleMenu} aria-controls="main-nav" aria-expanded={isMenuOpen} aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}>
               <span></span>
@@ -248,4 +237,4 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default Header;

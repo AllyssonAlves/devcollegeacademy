@@ -1048,3 +1048,75 @@ body { font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'He
   /* reduce whitespace around CTA area */
   .hero-actions { max-width: 95%; margin-left: auto; margin-right: auto; }
 }
+
+
+/* Cursos: cartões e página de cada curso */
+.courses-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.course-banner { height: 200px; }
+.course-content { padding: 1.5rem; }
+.course-content .course-tagline { color: var(--dark-color); font-weight: 600; flex-grow: 0; margin-bottom: .5rem; }
+.course-content p { color: #4b5563; }
+.course-facts { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; font-weight: 600; font-size: .9rem; color: var(--dark-color); margin-bottom: 1.25rem; }
+.course-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn-secondary { color: #1d4ed8; }
+.btn-secondary:hover { background: #1d4ed8; color: #fff; }
+.stat h3 { font-variant-numeric: tabular-nums; }
+.footer-content { grid-template-columns: 2fr 1fr 1fr; }
+.footer-section a { overflow-wrap: anywhere; }
+.contact-text { margin-bottom: 1.25rem; }
+.contact-text a { color: #1d4ed8; }
+.form-group label { font-weight: 600; margin-bottom: .4rem; color: var(--dark-color); }
+
+.cd-hero { color: #fff; padding: 4rem 0 3.5rem; }
+.cd-hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+.cd-hero h1 { margin: .75rem 0 .25rem; }
+.cd-back { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.cd-tagline { font-weight: 600; font-size: 1.15rem; }
+.cd-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.cd-btn-main { background: #fff; color: var(--dark-color); }
+.cd-btn-alt { border: 2px solid #fff; color: #fff; }
+.cd-art { width: 100%; border-radius: 12px; display: block; }
+.cd-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 4rem; padding-top: 3.5rem; padding-bottom: 4rem; align-items: start; }
+.cd-modules ol { list-style: none; counter-reset: m; }
+.cd-modules li { counter-increment: m; position: relative; padding: 1.1rem 0 1.1rem 3.5rem; border-top: 1px solid #e5e7eb; }
+.cd-modules li::before { content: counter(m); position: absolute; left: 0; top: .95rem; font: 800 1.6rem/1.2 'Baloo 2', 'Poppins', sans-serif; color: #1d4ed8; }
+.cd-modules h3 { font-size: 1.2rem; margin-bottom: .2rem; color: var(--dark-color); }
+.cd-modules p { margin: 0; color: #4b5563; }
+.cd-side { position: sticky; top: 96px; background: var(--light-color); border-radius: 12px; padding: 1.5rem; }
+.cd-side dt { font-weight: 600; color: var(--dark-color); }
+.cd-side dd { margin: 0 0 1rem; color: #4b5563; }
+
+@media (max-width: 860px) {
+  .courses-grid, .cd-hero-grid, .cd-body, .footer-content { grid-template-columns: minmax(0, 1fr); }
+  .cd-hero { padding: 2.5rem 0; }
+  .cd-hero-grid { gap: 2rem; }
+  .cd-body { gap: 2rem; padding-top: 2.5rem; }
+  .cd-side { position: static; order: -1; }
+}
+
+.section-title h1 { color: var(--dark-color); }
+
+/* Ajustes de layout */
+.course-banner, .course-card .course-banner { height: auto; aspect-ratio: 800 / 420; }
+.plan-card { overflow: visible; }
+.popular-badge { top: -18px; }
+.hero-image { flex-direction: column; }
+.about-content > *, .hero-content > * { min-width: 0; }
+.about-graphic, .hero-graphic { max-width: 100%; }
+
+/* Menu no celular e tablet */
+@media (max-width: 992px) {
+  .header .nav {
+    position: absolute; top: 100%; left: 0; right: 0; bottom: auto; width: auto;
+    display: none; transform: none; opacity: 1; visibility: visible; transition: none;
+    background: #fff; box-shadow: 0 12px 24px rgba(15, 23, 42, .15);
+  }
+  .header .nav.nav-open { display: block; background: #fff; pointer-events: auto; }
+  .header .nav.nav-open .nav-list { height: auto; align-items: stretch; gap: 0; padding: .5rem 1.5rem 1rem; }
+  .header .nav.nav-open .nav-list a { display: block; color: var(--dark-color); padding: 12px 0; border-radius: 0; }
+  .header .nav-close { color: var(--dark-color); }
+  .header .menu-toggle { width: 44px; height: 44px; padding: 10px; justify-content: center; align-items: center; background: transparent; }
+  .header .menu-toggle span { flex: none; width: 24px; height: 3px; margin: 2px 0; background: var(--dark-color); }
+}
+@media (max-width: 992px) { .about-graphic { display: none; } }
+@media (max-width: 768px) { .hero .graphic-3 { display: none; } }

@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 import '../styles/components.css';
 import { RobotMascot, AstronautMascot } from './MascotVariants';
 import { useApp } from '../context/AppContext';
-import IconCourse from './icons/IconCourse';
-import IconCertificate from './icons/IconCertificate';
-import IconTrophy from './icons/IconTrophy';
-// ...existing imports kept above
+import { Link } from 'react-router-dom';
+import { waLink } from '../data/site';
 
 const Hero = () => {
   const { siteConfig } = useApp();
@@ -23,17 +21,10 @@ const Hero = () => {
         <div className="hero-content">
           <div className="hero-text">
             <h1>Prepare seu filho para o futuro com tecnologia</h1>
-            <p>Na DevCollege Academy, crianças e adolescentes aprendem programação, robótica e criação de games de forma divertida e interativa.</p>
+            <p>Na DevCollege Academy, crianças e adolescentes aprendem programação web, Python, inteligência artificial e criação de aplicativos fazendo os próprios projetos.</p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href={process.env.PUBLIC_URL + '/cursos'}>Conheça nossos cursos</a>
-              {(() => {
-                const phoneRaw = siteConfig?.contact?.phone || '5588994814505';
-                const digits = (phoneRaw.match(/\d+/g) || []).join('');
-                const base = digits ? `https://wa.me/${digits}` : 'https://wa.me/5588994814505';
-                const message = encodeURIComponent('Olá! Gostaria de agendar uma aula experimental na DevCollege Academy.');
-                const wa = `${base}?text=${message}`;
-                return (<a className="btn btn-secondary" href={wa} target="_blank" rel="noopener noreferrer">Agende uma aula experimental</a>);
-              })()}
+              <Link className="btn btn-primary" to="/cursos">Conheça nossos cursos</Link>
+              <a className="btn btn-secondary" href={waLink('Olá! Gostaria de agendar uma aula experimental na DevCollege Academy.')} target="_blank" rel="noopener noreferrer">Agende uma aula experimental</a>
             </div>
           </div>
             <div className="hero-image">
@@ -52,4 +43,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default Hero;

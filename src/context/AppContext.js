@@ -1,76 +1,15 @@
 import React, { createContext, useContext, useReducer, useEffect } from 'react';
-import embeddedCourseImages from '../data/embeddedCourseImages.json';
+import { COURSES } from '../data/courses';
+import { CONTACT } from '../data/site';
+
+// Aumente este número ao mudar cursos, planos ou contatos no código:
+// assim quem já visitou o site deixa de ver os dados antigos salvos no navegador.
+const DATA_VERSION = 2;
 
 // Estado inicial com dados de exemplo
 const initialState = {
-  courses: [
-    {
-      id: 1,
-      title: 'Programação de Aplicativos',
-      description: 'Dê asas à imaginação! Com 12 módulos e aulas ao vivo, eles aprenderão a desenvolver apps funcionais e jogos divertidos, usando a lógica e a criatividade.',
-      ageRange: '9-15 anos',
-  duration: '12 módulos',
-      color: '#3B82F6',
-  image: process.env.PUBLIC_URL + '/assets/app_course.svg',
-      lessons: [
-        { id: '1-1', title: 'Módulo 1' },
-        { id: '1-2', title: 'Módulo 2' },
-        { id: '1-3', title: 'Módulo 3' },
-        { id: '1-4', title: 'Módulo 4' },
-        { id: '1-5', title: 'Módulo 5' },
-        { id: '1-6', title: 'Módulo 6' },
-        { id: '1-7', title: 'Módulo 7' },
-        { id: '1-8', title: 'Módulo 8' },
-        { id: '1-9', title: 'Módulo 9' },
-        { id: '1-10', title: 'Módulo 10' },
-        { id: '1-11', title: 'Módulo 11' },
-        { id: '1-12', title: 'Módulo 12' }
-      ]
-    },
-    {
-      id: 2,
-      title: 'Inteligência Artificial',
-      description: 'Mergulhe no mundo da IA! Nossos jovens cientistas desvendarão como a Inteligência Artificial funciona e darão os primeiros passos para construir o futuro. 9 módulos de pura descoberta.',
-      ageRange: '10-15 anos',
-  duration: '9 módulos',
-      color: '#8B5CF6',
-  image: process.env.PUBLIC_URL + '/assets/ai_course.svg',
-      lessons: [
-        { id: '2-1', title: 'Módulo 1' },
-        { id: '2-2', title: 'Módulo 2' },
-        { id: '2-3', title: 'Módulo 3' },
-        { id: '2-4', title: 'Módulo 4' },
-        { id: '2-5', title: 'Módulo 5' },
-        { id: '2-6', title: 'Módulo 6' },
-        { id: '2-7', title: 'Módulo 7' },
-        { id: '2-8', title: 'Módulo 8' },
-        { id: '2-9', title: 'Módulo 9' }
-      ]
-    },
-    {
-      id: 3,
-      title: 'Desenvolvimento Web (HTML + CSS + Python)',
-      description: 'Para os futuros arquitetos da internet! A partir dos 10 anos, eles aprenderão a criar sites dinâmicos e interativos, dominando linguagens essenciais do universo digital.',
-      ageRange: '10+ anos',
-  duration: '12 módulos',
-      color: '#06B6D4',
-  image: process.env.PUBLIC_URL + '/assets/web_course.svg',
-      lessons: [
-        { id: '3-1', title: 'Módulo 1' },
-        { id: '3-2', title: 'Módulo 2' },
-        { id: '3-3', title: 'Módulo 3' },
-        { id: '3-4', title: 'Módulo 4' },
-        { id: '3-5', title: 'Módulo 5' },
-        { id: '3-6', title: 'Módulo 6' },
-        { id: '3-7', title: 'Módulo 7' },
-        { id: '3-8', title: 'Módulo 8' },
-        { id: '3-9', title: 'Módulo 9' },
-        { id: '3-10', title: 'Módulo 10' },
-        { id: '3-11', title: 'Módulo 11' },
-        { id: '3-12', title: 'Módulo 12' }
-      ]
-    }
-  ],
+  dataVersion: DATA_VERSION,
+  courses: COURSES,
   plans: [
     {
       id: 1,
@@ -142,24 +81,17 @@ const initialState = {
         currentLessonIndex: 8
     }
   ],
-  testimonials: [
-    {
-      id: 1,
-      name: 'Mariana Silva',
-      age: 10,
-      course: 'Programação para Iniciantes',
-      text: 'Eu adorei aprender a programar! Agora consigo criar meus próprios jogos e animações.',
-      relationship: 'Aluna'
-    }
-  ],
+  // Inclua aqui somente depoimentos reais e autorizados pela família.
+  // Formato: { id, name, age, course, text }. Com a lista vazia, a seção não aparece.
+  testimonials: [],
   siteConfig: {
     title: 'DevCollege Academy',
     description: 'Cursos de tecnologia para crianças',
     mascot: 'robot',
     contact: {
-      email: 'contato@devcollegeacademy.com',
-      phone: '(11) 9999-9999',
-      address: 'Av. Paulista, 1000 - São Paulo, SP'
+      email: CONTACT.email,
+      phone: CONTACT.phone,
+      address: CONTACT.address
     }
   },
   metrics: {
@@ -319,6 +251,10 @@ const appReducer = (state, action) => {
         )
       };
     case ACTION_TYPES.LOAD_DATA:
+      // Dados salvos por uma versão anterior do site: aproveita apenas os alunos
+      if (action.payload.dataVersion !== DATA_VERSION) {
+        return { ...state, students: action.payload.students || state.students };
+      }
       return { ...state, ...action.payload };
 
     case ACTION_TYPES.ADD_COURSE:
@@ -479,20 +415,7 @@ export const AppProvider = ({ children }) => {
 
         if (isValidSavedState(parsedData)) {
           // sanitize images and load saved state from localStorage
-          let sanitized = sanitizeLoadedData(parsedData);
-          // Optionally force embed images from code (overrides admin choices).
-          // Controlled by env var REACT_APP_FORCE_EMBEDDED_COURSE_IMAGES (default true for immediate fix)
-          const forceEmbedded = (process.env.REACT_APP_FORCE_EMBEDDED_COURSE_IMAGES || 'true') === 'true';
-          if (forceEmbedded && embeddedCourseImages) {
-            // Only apply embedded image when course has no image set (respect admin choices)
-            sanitized.courses = (sanitized.courses || []).map(c => {
-              const idKey = String(c.id);
-              if (!c.image && embeddedCourseImages[idKey]) {
-                return { ...c, image: embeddedCourseImages[idKey] };
-              }
-              return c;
-            });
-          }
+          const sanitized = sanitizeLoadedData(parsedData);
           dispatch({ type: ACTION_TYPES.LOAD_DATA, payload: sanitized });
         } else {
           console.warn('[AppContext] saved localStorage devcollege_data has unexpected shape — ignoring to avoid data loss', parsedData);
@@ -644,32 +567,6 @@ export const AppProvider = ({ children }) => {
     }
   }, [dispatch]);
 
-  // One-time auto-correction: apply embedded images mapping to persisted courses and save.
-  React.useEffect(() => {
-    try {
-      const markerKey = 'devcollege_images_autocorrected_v1';
-      if (localStorage.getItem(markerKey)) return;
-      // Only run if we have embedded images mapping
-      if (!embeddedCourseImages) return;
-      // Build normalized state using current state as base
-      const normalizedCourses = (state.courses || []).map(c => {
-        const idKey = String(c.id);
-        if (embeddedCourseImages[idKey]) {
-          return { ...c, image: embeddedCourseImages[idKey] };
-        }
-        return c;
-      });
-      const toSave = { ...state, courses: normalizedCourses };
-      // Persist and dispatch new data
-      localStorage.setItem('devcollege_data', JSON.stringify(toSave));
-      dispatch({ type: ACTION_TYPES.LOAD_DATA, payload: toSave });
-      localStorage.setItem(markerKey, '1');
-      console.debug('[AppContext] Auto-applied embedded course images and saved state');
-    } catch (err) {
-      console.error('Auto-correction failed:', err);
-    }
-  }, []);
-
   return (
     <AppContext.Provider value={value}>
       {children}
@@ -684,4 +581,4 @@ export const useApp = () => {
     throw new Error('useApp deve ser usado dentro de um AppProvider');
   }
   return context;
-};
+};

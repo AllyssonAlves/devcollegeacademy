@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import '../styles/components.css';
 
 const About = () => {
-  const { siteConfig } = useApp();
+  const { siteConfig, courses } = useApp();
   return (
     <section id="sobre" className="about section">
       <div className="container">
@@ -12,20 +12,20 @@ const About = () => {
             <div className="section-title">
               <h2>Sobre {siteConfig?.title || 'DevCollege Academy'}</h2>
             </div>
-            <p>{siteConfig?.description || 'A DevCollege Academy nasceu da paixão por tecnologia e educação. Acreditamos que as crianças de hoje são os criadores do amanhã, e nosso objetivo é equipá-las com as habilidades necessárias para prosperar em um mundo cada vez mais digital.'}</p>
+            <p>A DevCollege Academy nasceu da paixão por tecnologia e educação. Acreditamos que as crianças de hoje são os criadores do amanhã, e nosso objetivo é equipá-las com as habilidades necessárias para prosperar em um mundo cada vez mais digital.</p>
             
             <div className="about-stats">
               <div className="stat">
-                <h3>100+</h3>
-                <p>Alunos formados</p>
+                <h3>{courses.length}</h3>
+                <p>Cursos</p>
               </div>
               <div className="stat">
-                <h3>5+</h3>
-                <p>Cursos disponíveis</p>
+                <h3>{courses.reduce((n, c) => n + (c.lessons || []).length, 0)}</h3>
+                <p>Módulos</p>
               </div>
               <div className="stat">
                 <h3>100%</h3>
-                <p>Taxa de satisfação</p>
+                <p>Online</p>
               </div>
             </div>
           </div>
@@ -43,4 +43,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default About;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
+import { waLink } from '../data/site';
 import '../styles/components.css';
 
 const Plans = () => {
@@ -34,9 +35,14 @@ const Plans = () => {
               </div>
               
               <div className="plan-action">
-                <button className={`btn ${plan.popular ? 'btn-accent' : 'btn-primary'}`}>
-                  Escolher Plano
-                </button>
+                <a
+                  className={`btn ${plan.popular ? 'btn-accent' : 'btn-primary'}`}
+                  href={waLink(`Olá! Tenho interesse no plano ${plan.name} (${plan.price}/${plan.period}) da DevCollege Academy.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Escolher plano
+                </a>
               </div>
             </div>
           ))}
@@ -57,4 +63,4 @@ const Plans = () => {
   );
 };
 
-export default Plans;
+export default Plans;
